@@ -1,0 +1,9 @@
+[project]
+name = "spoof-lab"
+version = "0.1.0"
+description = "Anti-spoofing test lab: reproduce spoofing cases on an Android emulator and collect evidence over ADB"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
