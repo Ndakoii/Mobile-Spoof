@@ -8,9 +8,9 @@ import sys
 from .adb import Adb, AdbError, find_adb
 
 NOT_YET = {
-    "signals": "Day 3-5",
-    "run": "Day 6",
-    "diff": "Day 7",
+    "signals": "Day 2",
+    "run": "Day 3",
+    "diff": "Day 4",
 }
 
 

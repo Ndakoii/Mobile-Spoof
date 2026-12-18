@@ -36,17 +36,10 @@ python -m pytest
 ## Roadmap
 
 - [x] **Day 1:** project skeleton, ADB wrapper, `devices` command, tests
-- [ ] **Day 2:** set up the emulator; explore ADB by hand and write notes in `docs/adb-notes.md`
-- [ ] **Day 3:** `signals`: build properties that reveal an emulator or a test build
-- [ ] **Day 4:** `signals`: root indicators and Developer options / mock-location settings
-- [ ] **Day 5:** location: apply a GPS fix, parse `dumpsys location`, read the mock flag
-- [ ] **Day 6:** `run`: save signals, screenshot and logcat per case into `evidence/`
-- [ ] **Day 7:** `diff`: compare two runs and write a Markdown report
-- [ ] **Day 8:** run TC-01 and TC-02, record outcomes in `docs/test-cases.md`
-- [ ] **Day 9:** TC-03: mock-location app
-- [ ] **Day 10:** TC-04 and TC-05: Developer options and root indicators
-- [ ] **Day 11:** findings write-up with screenshots
-- [ ] **Day 12:** GitHub Actions CI running the test suite
+- [ ] **Day 2:** emulator setup; `signals` command: emulator build properties, root indicators, Developer options and mock-location settings
+- [ ] **Day 3:** location (GPS fix via emulator console, `dumpsys location`, mock flag); `run` command saves signals, screenshot and logcat into `evidence/`
+- [ ] **Day 4:** `diff` command with a Markdown report; run TC-01 to TC-05 and record outcomes
+- [ ] **Day 5:** findings write-up with screenshots; GitHub Actions CI running the test suite
 
 ## Test cases
 
