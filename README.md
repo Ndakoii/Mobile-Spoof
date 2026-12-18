@@ -1,63 +1,90 @@
-# Mobile-Spoof
+<div align="center">
+
+# 📍 Mobile-Spoof
+
+**Anti-spoofing test lab for Android: reproduce location-spoofing and device-tampering techniques, collect evidence over ADB, and check whether each one leaves a detectable signal.**
 
 [![tests](https://github.com/Ndakoii/Mobile-Spoof/actions/workflows/tests.yml/badge.svg)](https://github.com/Ndakoii/Mobile-Spoof/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Android](https://img.shields.io/badge/Android-API%2034-3DDC84?logo=android&logoColor=white)
+![ADB](https://img.shields.io/badge/ADB-platform--tools-34A853?logo=android&logoColor=white)
+![pytest](https://img.shields.io/badge/tested%20with-pytest-0A9EDC?logo=pytest&logoColor=white)
 
-*English · [Tiếng Việt](#mobile-spoof-tiếng-việt)*
+**English** · [Tiếng Việt](#-tiếng-việt)
 
-An anti-spoofing test lab for Android. It reproduces **location-spoofing and device-tampering techniques** on an Android emulator, collects the signals a detection SDK would inspect over ADB, and compares a clean run with a spoofed run, the way a QA engineer verifies whether a technique is detected.
+</div>
 
-> Run it only on an emulator or a device you own.
+> [!WARNING]
+> Run this lab only on an emulator or a device you own.
 
-## Why
+## 🎯 Why
 
-Location-based services (betting, banking, streaming) must know where a user really is. Attackers fake GPS, hide root, or run apps on emulators. This lab answers one question per technique: **does it leave a signal a detector can catch?**
+Location-based services (betting, banking, streaming) must know where a user really is. Attackers fake GPS, hide root, or run apps on emulators. For each technique this lab answers one question: **does it leave a signal a detector can catch?**
 
-## What it checks
+## ⚙️ How it works
+
+```mermaid
+flowchart LR
+    A["📱 Emulator<br/>clean"] -->|adb| C["🔎 signals<br/>collect + indicators"]
+    B["📱 Emulator<br/>spoofed"] -->|adb| C
+    C --> D["🗂️ evidence/<br/>signals · dumpsys · screenshot · logcat"]
+    D --> E["📊 diff report<br/>what changed?"]
+    E --> F{"Outcome"}
+    F --> G["✅ detected"]
+    F --> H["⚠️ partially detected"]
+    F --> I["❌ not detected"]
+```
+
+## 🧪 What it checks
 
 | Indicator | Signal |
 | --- | --- |
-| `emulator` | `ro.kernel.qemu`, `ro.boot.qemu`, `ro.hardware` (goldfish/ranchu), `sdk` model, `generic` fingerprint |
-| `test_keys_build`, `debuggable_build`, `insecure_build` | `ro.build.tags`, `ro.debuggable`, `ro.secure` |
-| `su_binary` | `su` in common paths, `which su` |
-| `developer_options`, `usb_debugging` | `development_settings_enabled`, `adb_enabled` |
-| `mock_location_app` | app selected as mock-location provider |
-| `mock_location_fix` | a fix in `dumpsys location` flagged as mock |
+| 🖥️ `emulator` | `ro.kernel.qemu`, `ro.boot.qemu`, `ro.hardware` (goldfish/ranchu), `sdk` model, `generic` fingerprint |
+| 🔧 `test_keys_build` · `debuggable_build` · `insecure_build` | `ro.build.tags`, `ro.debuggable`, `ro.secure` |
+| 🔓 `su_binary` | `su` in common paths, `which su` |
+| 🛠️ `developer_options` · `usb_debugging` | `development_settings_enabled`, `adb_enabled` |
+| 📲 `mock_location_app` | app selected as mock-location provider |
+| 📍 `mock_location_fix` | a fix in `dumpsys location` flagged as mock |
 
-## Project layout
+## 🚀 Quick start
 
-```
-spoof_lab/
-  adb.py        thin wrapper around the adb CLI
-  signals.py    collect raw signals and turn them into indicators
-  location.py   GPS fix via the emulator console, dumpsys location parsing
-  evidence.py   run a case and save its evidence
-  compare.py    diff two runs, Markdown report
-  cli.py        python -m spoof_lab
-tests/          pytest suite with a fake adb (no device needed)
-docs/           test cases and findings
-evidence/       run output (git-ignored)
-```
+<details open>
+<summary><b>Setup (Windows)</b></summary>
 
-## Setup (Windows)
-
-1. Install **Android Studio**, open *Device Manager* and create a virtual device: **Pixel 7, API 34, "Google APIs" image**.
+1. Install **Android Studio**, open *Device Manager* and create a virtual device: **Pixel 7 · API 34 · "Google APIs" image**.
 2. Add platform-tools to PATH: `%LOCALAPPDATA%\Android\Sdk\platform-tools`.
 3. Start the emulator and check that `adb devices` lists `emulator-5554  device`.
 4. Python 3.10+, then `pip install -r requirements-dev.txt`.
 
-## Usage
+</details>
 
 ```powershell
-python -m spoof_lab devices
-python -m spoof_lab signals
-python -m spoof_lab run --case clean --lat 10.7769 --lon 106.7009
-python -m spoof_lab run --case spoof_sg --lat 1.3521 --lon 103.8198
-python -m spoof_lab diff --a clean --b spoof_sg
+python -m spoof_lab devices                                          # list devices
+python -m spoof_lab signals                                          # show indicators
+python -m spoof_lab run --case clean    --lat 10.7769 --lon 106.7009 # Ho Chi Minh City
+python -m spoof_lab run --case spoof_sg --lat 1.3521  --lon 103.8198 # fake GPS: Singapore
+python -m spoof_lab diff --a clean --b spoof_sg                      # compare the two runs
 ```
 
-`run` writes `signals.json`, `dumpsys_location.txt`, `screenshot.png` and `logcat.txt` into `evidence/<case>/<timestamp>/`. `diff` writes `evidence/diff_<a>_vs_<b>.md`.
+`run` writes `signals.json`, `dumpsys_location.txt`, `screenshot.png` and `logcat.txt` into `evidence/<case>/<timestamp>/`.  
+`diff` writes `evidence/diff_<a>_vs_<b>.md`.
 
-## Tests
+## 🗂️ Project layout
+
+```
+spoof_lab/
+├── adb.py        thin wrapper around the adb CLI
+├── signals.py    collect raw signals and turn them into indicators
+├── location.py   GPS fix via the emulator console, dumpsys location parsing
+├── evidence.py   run a case and save its evidence
+├── compare.py    diff two runs, Markdown report
+└── cli.py        python -m spoof_lab
+tests/            pytest suite with a fake adb (no device needed)
+docs/             test cases and findings
+evidence/         run output (git-ignored)
+```
+
+## ✅ Tests
 
 ```powershell
 python -m pytest
@@ -65,68 +92,89 @@ python -m pytest
 
 The suite uses a fake adb, so it runs anywhere, including CI. Behaviour on a real emulator (the exact `dumpsys location` format and when the mock flag appears) is recorded in [docs/test-cases.md](docs/test-cases.md).
 
-## Test cases
+## 📋 Test cases
 
-See [docs/test-cases.md](docs/test-cases.md).
+| ID | Technique |
+| --- | --- |
+| TC-01 | Baseline (clean emulator) |
+| TC-02 | GPS fix via emulator console |
+| TC-03 | Mock-location app |
+| TC-04 | Developer options and USB debugging |
+| TC-05 | Root indicators |
+
+Steps, expected signals and outcomes: [docs/test-cases.md](docs/test-cases.md).
 
 ---
 
-# Mobile-Spoof (Tiếng Việt)
+<div align="center">
 
-Phòng lab kiểm thử chống giả mạo (anti-spoofing) trên Android. Công cụ tái hiện các **kỹ thuật giả vị trí và can thiệp thiết bị** trên máy ảo Android, thu thập qua ADB những dấu hiệu mà một SDK phát hiện gian lận sẽ kiểm tra, rồi so sánh lần chạy sạch với lần chạy đã giả mạo. Đây là cách một kỹ sư QA kiểm chứng xem một kỹ thuật có bị phát hiện hay không.
+# 🇻🇳 Tiếng Việt
 
+</div>
+
+**Phòng lab kiểm thử chống giả mạo (anti-spoofing) trên Android:** tái hiện các kỹ thuật giả vị trí và can thiệp thiết bị, thu thập bằng chứng qua ADB, và kiểm tra xem mỗi kỹ thuật có để lại dấu hiệu bị phát hiện hay không.
+
+> [!WARNING]
 > Chỉ chạy trên máy ảo hoặc thiết bị của chính bạn.
 
-## Vì sao
+## 🎯 Vì sao
 
 Các dịch vụ dựa trên vị trí (cá cược, ngân hàng, streaming) cần biết người dùng thật sự đang ở đâu. Kẻ gian thường giả GPS, che giấu root hoặc chạy app trên máy ảo. Với mỗi kỹ thuật, lab này trả lời một câu hỏi: **kỹ thuật đó có để lại dấu hiệu mà bộ phát hiện bắt được không?**
 
-## Những gì được kiểm tra
+## ⚙️ Cách hoạt động
+
+Chạy một lần trên máy ảo **sạch** và một lần trên máy ảo **đã giả mạo**. Công cụ thu thập dấu hiệu qua ADB và lưu bằng chứng vào `evidence/`. Sau đó so sánh hai lần chạy để thấy dấu hiệu nào thay đổi, và kết luận: ✅ phát hiện được · ⚠️ phát hiện một phần · ❌ không phát hiện.
+
+## 🧪 Những gì được kiểm tra
 
 | Chỉ báo | Dấu hiệu |
 | --- | --- |
-| `emulator` | `ro.kernel.qemu`, `ro.boot.qemu`, `ro.hardware` (goldfish/ranchu), model chứa `sdk`, fingerprint bắt đầu bằng `generic` |
-| `test_keys_build`, `debuggable_build`, `insecure_build` | `ro.build.tags`, `ro.debuggable`, `ro.secure` |
-| `su_binary` | file `su` ở các đường dẫn thường gặp, lệnh `which su` |
-| `developer_options`, `usb_debugging` | `development_settings_enabled`, `adb_enabled` |
-| `mock_location_app` | app được chọn làm nguồn vị trí giả |
-| `mock_location_fix` | vị trí trong `dumpsys location` bị gắn cờ mock |
+| 🖥️ `emulator` | `ro.kernel.qemu`, `ro.boot.qemu`, `ro.hardware` (goldfish/ranchu), model chứa `sdk`, fingerprint bắt đầu bằng `generic` |
+| 🔧 `test_keys_build` · `debuggable_build` · `insecure_build` | `ro.build.tags`, `ro.debuggable`, `ro.secure` |
+| 🔓 `su_binary` | file `su` ở các đường dẫn thường gặp, lệnh `which su` |
+| 🛠️ `developer_options` · `usb_debugging` | `development_settings_enabled`, `adb_enabled` |
+| 📲 `mock_location_app` | app được chọn làm nguồn vị trí giả |
+| 📍 `mock_location_fix` | vị trí trong `dumpsys location` bị gắn cờ mock |
 
-## Cấu trúc project
+## 🚀 Bắt đầu nhanh
 
-```
-spoof_lab/
-  adb.py        lớp bao mỏng quanh lệnh adb
-  signals.py    thu thập dấu hiệu thô và chuyển thành chỉ báo
-  location.py   đặt GPS qua emulator console, đọc dumpsys location
-  evidence.py   chạy một test case và lưu bằng chứng
-  compare.py    so sánh hai lần chạy, xuất báo cáo Markdown
-  cli.py        python -m spoof_lab
-tests/          bộ test pytest dùng adb giả lập (không cần thiết bị)
-docs/           test case và kết quả
-evidence/       kết quả các lần chạy (không đưa lên git)
-```
+<details>
+<summary><b>Cài đặt (Windows)</b></summary>
 
-## Cài đặt (Windows)
-
-1. Cài **Android Studio**, mở *Device Manager* và tạo máy ảo: **Pixel 7, API 34, image "Google APIs"**.
+1. Cài **Android Studio**, mở *Device Manager* và tạo máy ảo: **Pixel 7 · API 34 · image "Google APIs"**.
 2. Thêm platform-tools vào PATH: `%LOCALAPPDATA%\Android\Sdk\platform-tools`.
 3. Bật máy ảo và kiểm tra `adb devices` có dòng `emulator-5554  device`.
 4. Python 3.10 trở lên, sau đó chạy `pip install -r requirements-dev.txt`.
 
-## Cách dùng
+</details>
 
 ```powershell
-python -m spoof_lab devices
-python -m spoof_lab signals
-python -m spoof_lab run --case clean --lat 10.7769 --lon 106.7009
-python -m spoof_lab run --case spoof_sg --lat 1.3521 --lon 103.8198
-python -m spoof_lab diff --a clean --b spoof_sg
+python -m spoof_lab devices                                          # liệt kê thiết bị
+python -m spoof_lab signals                                          # xem các chỉ báo
+python -m spoof_lab run --case clean    --lat 10.7769 --lon 106.7009 # TP.HCM
+python -m spoof_lab run --case spoof_sg --lat 1.3521  --lon 103.8198 # giả GPS: Singapore
+python -m spoof_lab diff --a clean --b spoof_sg                      # so sánh hai lần chạy
 ```
 
-`run` ghi `signals.json`, `dumpsys_location.txt`, `screenshot.png` và `logcat.txt` vào `evidence/<case>/<thời điểm>/`. `diff` ghi báo cáo ra `evidence/diff_<a>_vs_<b>.md`.
+`run` ghi `signals.json`, `dumpsys_location.txt`, `screenshot.png` và `logcat.txt` vào `evidence/<case>/<thời điểm>/`.  
+`diff` ghi báo cáo ra `evidence/diff_<a>_vs_<b>.md`.
 
-## Kiểm thử
+## 🗂️ Cấu trúc project
+
+```
+spoof_lab/
+├── adb.py        lớp bao mỏng quanh lệnh adb
+├── signals.py    thu thập dấu hiệu thô và chuyển thành chỉ báo
+├── location.py   đặt GPS qua emulator console, đọc dumpsys location
+├── evidence.py   chạy một test case và lưu bằng chứng
+├── compare.py    so sánh hai lần chạy, xuất báo cáo Markdown
+└── cli.py        python -m spoof_lab
+tests/            bộ test pytest dùng adb giả lập (không cần thiết bị)
+docs/             test case và kết quả
+evidence/         kết quả các lần chạy (không đưa lên git)
+```
+
+## ✅ Kiểm thử
 
 ```powershell
 python -m pytest
@@ -134,6 +182,14 @@ python -m pytest
 
 Bộ test dùng adb giả lập nên chạy được ở mọi nơi, kể cả trên CI. Hành vi trên máy ảo thật (định dạng chính xác của `dumpsys location` và khi nào cờ mock xuất hiện) được ghi lại trong [docs/test-cases.md](docs/test-cases.md).
 
-## Test case
+## 📋 Test case
 
-Xem [docs/test-cases.md](docs/test-cases.md).
+| ID | Kỹ thuật |
+| --- | --- |
+| TC-01 | Máy ảo sạch (mốc so sánh) |
+| TC-02 | Đổi GPS qua emulator console |
+| TC-03 | App giả vị trí |
+| TC-04 | Developer options và USB debugging |
+| TC-05 | Dấu hiệu root |
+
+Các bước, dấu hiệu mong đợi và kết quả: [docs/test-cases.md](docs/test-cases.md).
