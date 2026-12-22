@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from . import location
 
 # System properties that commonly reveal an emulator or a modified build.
@@ -34,8 +36,16 @@ EMULATOR_HARDWARE = {"goldfish", "ranchu", "vbox86"}
 SETTINGS = {
     "development_settings_enabled": ("global", "development_settings_enabled"),
     "adb_enabled": ("global", "adb_enabled"),
-    "mock_location_app": ("secure", "mock_location_app"),
 }
+
+# Since Android 6 the selected mock-location app is an app-op, not a secure setting.
+MOCK_APP_QUERY = "appops query-op android:mock_location allow"
+PACKAGE_RE = re.compile(r"[A-Za-z]\w*(?:\.\w+)+")
+
+
+def parse_packages(output: str) -> list[str]:
+    """Keep only lines that are a package name (drops messages like "No operations.")."""
+    return [line.strip() for line in output.splitlines() if PACKAGE_RE.fullmatch(line.strip())]
 
 
 def collect(adb) -> dict:
@@ -53,6 +63,8 @@ def collect(adb) -> dict:
         key: adb.shell(f"settings get {namespace} {name}", check=False).strip()
         for key, (namespace, name) in SETTINGS.items()
     }
+
+    settings["mock_location_app"] = parse_packages(adb.shell(MOCK_APP_QUERY, check=False))
 
     fixes = location.parse_fixes(adb.shell("dumpsys location", check=False))
 
@@ -88,6 +100,6 @@ def indicators(signals: dict) -> dict[str, bool]:
         "su_binary": bool(root["su_paths"] or root["which_su"]),
         "developer_options": settings.get("development_settings_enabled") == "1",
         "usb_debugging": settings.get("adb_enabled") == "1",
-        "mock_location_app": settings.get("mock_location_app", "") not in ("", "null"),
+        "mock_location_app": bool(settings.get("mock_location_app")),
         "mock_location_fix": any(fix["mock"] for fix in signals["location"]),
     }

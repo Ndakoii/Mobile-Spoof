@@ -34,7 +34,15 @@ def test_physical_release_build_raises_nothing():
             "ro.secure": "1",
         },
         "root": {"su_paths": [], "which_su": ""},
-        "settings": {"development_settings_enabled": "0", "adb_enabled": "0", "mock_location_app": "null"},
+        "settings": {"development_settings_enabled": "0", "adb_enabled": "0", "mock_location_app": []},
         "location": [],
     }
     assert not any(signals.indicators(raw).values())
+
+
+def test_parse_packages_ignores_messages():
+    assert signals.parse_packages("No operations.\n") == []
+    assert signals.parse_packages("com.android.shell\r\ncom.example.fakegps\n") == [
+        "com.android.shell",
+        "com.example.fakegps",
+    ]

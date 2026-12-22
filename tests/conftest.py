@@ -55,7 +55,7 @@ def clean_adb():
         shell={
             "settings get global development_settings_enabled": "1",
             "settings get global adb_enabled": "1",
-            "settings get secure mock_location_app": "null",
+            "appops query-op android:mock_location allow": "No operations.",
             "dumpsys location": DUMPSYS_CLEAN,
         },
     )
@@ -68,7 +68,7 @@ def spoofed_adb():
         shell={
             "settings get global development_settings_enabled": "1",
             "settings get global adb_enabled": "1",
-            "settings get secure mock_location_app": "com.example.fakegps",
+            "appops query-op android:mock_location allow": "com.example.fakegps",
             "ls /system/xbin/su": "/system/xbin/su",
             "dumpsys location": DUMPSYS_MOCK,
         },
