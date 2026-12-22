@@ -94,15 +94,17 @@ The suite uses a fake adb, so it runs anywhere, including CI. Behaviour on a rea
 
 ## 📋 Test cases
 
-| ID | Technique |
-| --- | --- |
-| TC-01 | Baseline (clean emulator) |
-| TC-02 | GPS fix via emulator console |
-| TC-03 | Mock-location app |
-| TC-04 | Developer options and USB debugging |
-| TC-05 | Root indicators |
+Results on an Android 14 emulator in GitHub Actions:
 
-Steps, expected signals and outcomes: [docs/test-cases.md](docs/test-cases.md).
+| ID | Technique | Outcome |
+| --- | --- | --- |
+| TC-01 | Baseline (clean emulator) | baseline |
+| TC-02 | GPS fix via emulator console | ⚠️ partially detected: no mock flag, only emulator indicators |
+| TC-03 | Mock location provider | ✅ detected |
+| TC-04 | Developer options | ✅ detected (weak signal) |
+| TC-05 | Root indicators | ✅ detected (`su` ships with the image) |
+
+Steps, findings and limitations: [docs/test-cases.md](docs/test-cases.md).
 
 ---
 
@@ -184,12 +186,14 @@ Bộ test dùng adb giả lập nên chạy được ở mọi nơi, kể cả t
 
 ## 📋 Test case
 
-| ID | Kỹ thuật |
-| --- | --- |
-| TC-01 | Máy ảo sạch (mốc so sánh) |
-| TC-02 | Đổi GPS qua emulator console |
-| TC-03 | App giả vị trí |
-| TC-04 | Developer options và USB debugging |
-| TC-05 | Dấu hiệu root |
+Kết quả trên máy ảo Android 14 chạy trong GitHub Actions:
 
-Các bước, dấu hiệu mong đợi và kết quả: [docs/test-cases.md](docs/test-cases.md).
+| ID | Kỹ thuật | Kết quả |
+| --- | --- | --- |
+| TC-01 | Máy ảo sạch | mốc so sánh |
+| TC-02 | Đổi GPS qua emulator console | ⚠️ phát hiện một phần: không có cờ mock, chỉ lộ là máy ảo |
+| TC-03 | Nguồn vị trí giả (mock provider) | ✅ phát hiện được |
+| TC-04 | Developer options | ✅ phát hiện được (dấu hiệu yếu) |
+| TC-05 | Dấu hiệu root | ✅ phát hiện được (`su` có sẵn trong image) |
+
+Các bước, nhận xét và hạn chế: [docs/test-cases.md](docs/test-cases.md).
