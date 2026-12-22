@@ -43,7 +43,9 @@ jobs:
           script: bash scripts/run_cases.sh
       - name: Publish reports to the job summary
         if: always()
-        run: cat evidence/diff_*.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: |
+          cat evidence/diff_*.md >> "$GITHUB_STEP_SUMMARY" || true
+          python scripts/annotate.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
