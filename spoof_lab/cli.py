@@ -7,7 +7,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import compare, evidence, signals
+from . import compare, evidence, expect, signals
 from .adb import Adb, AdbError, find_adb
 
 
@@ -58,6 +58,23 @@ def cmd_diff(args) -> int:
     return 0
 
 
+def cmd_check(args) -> int:
+    report = expect.check_all(Path(args.evidence), args.real, args.fake)
+    for case, problems in report.items():
+        print(f"{'FAIL' if problems else 'PASS'}  {case}")
+        for problem in problems:
+            print(f"      - {problem}")
+    failed = sum(1 for problems in report.values() if problems)
+    print(f"{len(report) - failed} passed, {failed} failed")
+    return 1 if failed else 0
+
+
+def position(text: str) -> tuple[float, float]:
+    """Parse "LAT,LON" from the command line."""
+    lat, lon = text.split(",")
+    return float(lat), float(lon)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="spoof_lab",
@@ -81,6 +98,10 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("diff", help="compare the latest runs of two cases")
     p.add_argument("--a", required=True, help="first case, e.g. clean")
     p.add_argument("--b", required=True, help="second case, e.g. spoof_sg")
+
+    p = sub.add_parser("check", help="check the latest run of TC-01 to TC-05 against the expected results")
+    p.add_argument("--real", type=position, required=True, metavar="LAT,LON", help="position before spoofing")
+    p.add_argument("--fake", type=position, required=True, metavar="LAT,LON", help="spoofed position")
     return parser
 
 
@@ -89,6 +110,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "diff":
         return cmd_diff(args)
+    if args.cmd == "check":
+        return cmd_check(args)
 
     binary = find_adb()
     if binary is None:

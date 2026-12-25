@@ -67,7 +67,8 @@ python -m spoof_lab diff --a clean --b spoof_sg                      # compare t
 ```
 
 `run` writes `signals.json`, `dumpsys_location.txt`, `screenshot.png` and `logcat.txt` into `evidence/<case>/<timestamp>/`.  
-`diff` writes `evidence/diff_<a>_vs_<b>.md`.
+`diff` writes `evidence/diff_<a>_vs_<b>.md`.  
+`check` compares TC-01 to TC-05 with their expected results and exits with an error on a mismatch; [scripts/run_cases.sh](scripts/run_cases.sh) runs all cases and then this check.
 
 ## 🗂️ Project layout
 
@@ -78,6 +79,7 @@ spoof_lab/
 ├── location.py   GPS fix via the emulator console, dumpsys location parsing
 ├── evidence.py   run a case and save its evidence
 ├── compare.py    diff two runs, Markdown report
+├── expect.py     expected result of each case, pass/fail check
 └── cli.py        python -m spoof_lab
 tests/            pytest suite with a fake adb (no device needed)
 docs/             test cases and findings
@@ -159,7 +161,8 @@ python -m spoof_lab diff --a clean --b spoof_sg                      # so sánh 
 ```
 
 `run` ghi `signals.json`, `dumpsys_location.txt`, `screenshot.png` và `logcat.txt` vào `evidence/<case>/<thời điểm>/`.  
-`diff` ghi báo cáo ra `evidence/diff_<a>_vs_<b>.md`.
+`diff` ghi báo cáo ra `evidence/diff_<a>_vs_<b>.md`.  
+`check` đối chiếu TC-01 đến TC-05 với kết quả mong đợi và báo lỗi nếu sai; [scripts/run_cases.sh](scripts/run_cases.sh) chạy tất cả các case rồi gọi lệnh này.
 
 ## 🗂️ Cấu trúc project
 
@@ -170,6 +173,7 @@ spoof_lab/
 ├── location.py   đặt GPS qua emulator console, đọc dumpsys location
 ├── evidence.py   chạy một test case và lưu bằng chứng
 ├── compare.py    so sánh hai lần chạy, xuất báo cáo Markdown
+├── expect.py     kết quả mong đợi của từng case, kiểm tra pass/fail
 └── cli.py        python -m spoof_lab
 tests/            bộ test pytest dùng adb giả lập (không cần thiết bị)
 docs/             test case và kết quả

@@ -49,3 +49,6 @@ adb shell appops set com.android.shell android:mock_location default
 for case in tc02_geofix tc03_mock tc04_devopts tc05_root; do
   lab diff --a tc01_clean --b "$case"
 done
+
+echo "== Check every case against its expected result (fails the job on a mismatch)"
+lab check --real 10.7769,106.7009 --fake "$SG_LAT,$SG_LON"

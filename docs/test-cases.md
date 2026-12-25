@@ -29,6 +29,8 @@ The [first run](https://github.com/Ndakoii/Mobile-Spoof/actions/runs/51070373883
 - **No location in TC-01 and TC-02.** `dumpsys location` showed the GPS provider `OFF`: Android ignored console fixes because no app was listening. Fixed by opening Google Maps first.
 - **False mock flag in TC-04 and TC-05.** The fix left over from TC-03 (same timestamp in all three dumps) leaked into later cases. Fixed by running TC-03 last.
 
+The job was green because the script only collected signals. It now ends with `python -m spoof_lab check`, which fails the job when a case does not match its expected result ([expect.py](../spoof_lab/expect.py)). The results of both runs are kept as regression tests: the first must fail, the second must pass.
+
 ## Limitations
 
 - `usb_debugging` is always on, because ADB needs it to collect the signals.
