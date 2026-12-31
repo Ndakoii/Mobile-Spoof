@@ -11,7 +11,9 @@ on:
       - ".github/workflows/emulator.yml"
 
 permissions:
-  contents: read
+  contents: write # only to push the evidence branch
+
+concurrency: emulator
 
 jobs:
   test-cases:
@@ -51,3 +53,12 @@ jobs:
         with:
           name: evidence
           path: evidence/
+      - name: Publish evidence branch
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ github.token }}
+        run: >
+          bash scripts/publish_evidence.sh
+          "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          "${{ github.sha }}" "${{ job.status }}"
