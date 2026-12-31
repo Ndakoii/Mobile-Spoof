@@ -106,6 +106,15 @@ Results on an Android 14 emulator in GitHub Actions:
 | TC-04 | Developer options | ✅ detected (weak signal) |
 | TC-05 | Root indicators | ✅ detected (`su` ships with the image) |
 
+### 📸 Evidence
+
+| TC-01 · clean | TC-02 · emulator console | TC-03 · mock provider |
+| :---: | :---: | :---: |
+| <img src="docs/images/tc01_clean.png" width="240" alt="TC-01: Maps shows Ho Chi Minh City"> | <img src="docs/images/tc02_geofix.png" width="240" alt="TC-02: Maps shows Singapore"> | <img src="docs/images/tc03_mock.png" width="240" alt="TC-03: Maps shows Singapore"> |
+| Ho Chi Minh City | Singapore, **no mock flag** | Singapore, **mock flag set** |
+
+TC-02 and TC-03 look the same to the user; only the collected signals tell them apart. Screenshots are cropped from [this run](https://github.com/Ndakoii/Mobile-Spoof/actions/runs/52974445932). Full evidence of the latest run: [`evidence` branch](https://github.com/Ndakoii/Mobile-Spoof/tree/evidence).
+
 Steps, findings and limitations: [docs/test-cases.md](docs/test-cases.md).
 
 ---
@@ -199,5 +208,14 @@ Kết quả trên máy ảo Android 14 chạy trong GitHub Actions:
 | TC-03 | Nguồn vị trí giả (mock provider) | ✅ phát hiện được |
 | TC-04 | Developer options | ✅ phát hiện được (dấu hiệu yếu) |
 | TC-05 | Dấu hiệu root | ✅ phát hiện được (`su` có sẵn trong image) |
+
+### 📸 Minh chứng
+
+| TC-01 · máy sạch | TC-02 · emulator console | TC-03 · mock provider |
+| :---: | :---: | :---: |
+| <img src="docs/images/tc01_clean.png" width="240" alt="TC-01: Maps shows Ho Chi Minh City"> | <img src="docs/images/tc02_geofix.png" width="240" alt="TC-02: Maps shows Singapore"> | <img src="docs/images/tc03_mock.png" width="240" alt="TC-03: Maps shows Singapore"> |
+| TP.HCM | Singapore, **không có cờ mock** | Singapore, **có cờ mock** |
+
+Nhìn màn hình thì TC-02 và TC-03 giống nhau; chỉ dấu hiệu thu thập được mới phân biệt được hai cách giả. Ảnh được cắt từ [lần chạy này](https://github.com/Ndakoii/Mobile-Spoof/actions/runs/52974445932). Minh chứng đầy đủ của lần chạy mới nhất: [nhánh `evidence`](https://github.com/Ndakoii/Mobile-Spoof/tree/evidence).
 
 Các bước, nhận xét và hạn chế: [docs/test-cases.md](docs/test-cases.md).

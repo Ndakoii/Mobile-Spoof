@@ -18,3 +18,11 @@ def test_finds_buttons_by_label_and_centre():
 def test_never_matches_sign_in():
     assert not open_maps.DISMISS.fullmatch("Sign in")
     assert not open_maps.LOCATE.fullmatch("Sign in")
+
+
+def test_stops_once_map_follows_location(monkeypatch):
+    taps = []
+    monkeypatch.setattr(open_maps, "read_screen", lambda: [("Enter compass mode", (965, 1375))])
+    monkeypatch.setattr(open_maps, "adb", lambda *args: taps.append(args))
+    open_maps.main()
+    assert taps == []

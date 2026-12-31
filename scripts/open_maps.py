@@ -14,6 +14,7 @@ from pathlib import Path
 
 DISMISS = re.compile(r"skip|no,? thanks|not now|dismiss|close|wait", re.IGNORECASE)
 LOCATE = re.compile(r"re-?center.*|my location|.*your location", re.IGNORECASE)
+FOLLOWING = re.compile(r"enter compass mode", re.IGNORECASE)  # shown once the map tracks the device
 LOG = Path("evidence/ui_labels.txt")
 
 
@@ -53,15 +54,14 @@ def read_screen():
 def main() -> None:
     for _ in range(15):
         elements = read_screen()
+        if find(elements, FOLLOWING):
+            print("Maps follows the device location")
+            return
         target = find(elements, DISMISS) or find(elements, LOCATE)
         if target:
             label, (x, y) = target
             print(f"tap: {label}")
             adb("shell", "input", "tap", str(x), str(y))
-            if LOCATE.fullmatch(label.strip()):
-                time.sleep(5)
-                read_screen()
-                return
         time.sleep(4)
     print("location button not found; screenshots may not show the map")
 
