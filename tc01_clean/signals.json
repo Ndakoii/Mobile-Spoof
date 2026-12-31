@@ -1,0 +1,60 @@
+{
+  "props": {
+    "ro.kernel.qemu": "1",
+    "ro.boot.qemu": "1",
+    "ro.hardware": "ranchu",
+    "ro.product.model": "sdk_gphone64_x86_64",
+    "ro.product.manufacturer": "Google",
+    "ro.build.fingerprint": "google/sdk_gphone64_x86_64/emu64xa:14/UE1A.230829.050/12077443:userdebug/dev-keys",
+    "ro.build.tags": "dev-keys",
+    "ro.build.type": "userdebug",
+    "ro.debuggable": "1",
+    "ro.secure": "1",
+    "ro.build.version.release": "14",
+    "ro.build.version.sdk": "34"
+  },
+  "root": {
+    "su_paths": [
+      "/system/xbin/su"
+    ],
+    "which_su": "/system/xbin/su"
+  },
+  "settings": {
+    "development_settings_enabled": "0",
+    "adb_enabled": "1",
+    "mock_location_app": []
+  },
+  "location": [
+    {
+      "provider": "gps",
+      "lat": 10.776898,
+      "lon": 106.7009,
+      "mock": false,
+      "extra": "hAcc=5.0 et=+1m37s696ms alt=0.0 vAcc=0.5 vel=0.0 sAcc=0.5 bear=0.0 bAcc=30.0 {Bundle[{satellites=0, maxCn0=0, meanCn0=0}"
+    },
+    {
+      "provider": "fused",
+      "lat": 10.776898,
+      "lon": 106.7009,
+      "mock": false,
+      "extra": "hAcc=5.0 et=+1m37s696ms alt=0.0 vAcc=0.5 vel=0.0 sAcc=0.5"
+    }
+  ],
+  "indicators": {
+    "emulator": true,
+    "test_keys_build": false,
+    "debuggable_build": true,
+    "insecure_build": false,
+    "su_binary": true,
+    "developer_options": false,
+    "usb_debugging": true,
+    "mock_location_app": false,
+    "mock_location_fix": false
+  },
+  "case": "tc01_clean",
+  "requested": {
+    "lat": 10.7769,
+    "lon": 106.7009
+  },
+  "collected_at": "20261231-134542"
+}
