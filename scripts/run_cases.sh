@@ -3,7 +3,7 @@
 # Changes device settings: use a throwaway emulator only.
 set -euo pipefail
 
-HCMC=(--lat 10.7769 --lon 106.7009 --settle 8)
+HCMC=(--lat 10.7769 --lon 106.7009 --settle 12)
 SG_LAT=1.3521
 SG_LON=103.8198
 MAPS=com.google.android.apps.maps
@@ -18,13 +18,15 @@ for permission in ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION; do
 done
 adb shell monkey -p "$MAPS" -c android.intent.category.LAUNCHER 1 || echo "could not open Maps"
 sleep 15
+adb emu geo fix 106.7009 10.7769
+python scripts/open_maps.py
 
 echo "== TC-01 baseline: Developer options off, GPS in Ho Chi Minh City"
 adb shell settings put global development_settings_enabled 0
 lab run --case tc01_clean "${HCMC[@]}"
 
 echo "== TC-02 GPS moved to Singapore through the emulator console"
-lab run --case tc02_geofix --lat "$SG_LAT" --lon "$SG_LON" --settle 8
+lab run --case tc02_geofix --lat "$SG_LAT" --lon "$SG_LON" --settle 12
 
 echo "== TC-04 Developer options on"
 adb shell settings put global development_settings_enabled 1
@@ -41,7 +43,7 @@ adb shell appops set com.android.shell android:mock_location allow
 adb shell cmd location providers add-test-provider gps
 adb shell cmd location providers set-test-provider-enabled gps true
 adb shell cmd location providers set-test-provider-location gps --location "$SG_LAT,$SG_LON"
-sleep 3
+sleep 12 # give Maps time to move and draw
 lab run --case tc03_mock
 adb shell cmd location providers remove-test-provider gps
 adb shell appops set com.android.shell android:mock_location default

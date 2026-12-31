@@ -15,7 +15,7 @@ for dir in evidence/tc*/; do
     if [ -f "$latest/$file" ]; then cp "$latest/$file" "$out/$case/"; fi
   done
 done
-cp evidence/diff_*.md "$out/" 2>/dev/null || true
+cp evidence/diff_*.md evidence/ui_labels.txt "$out/" 2>/dev/null || true
 
 {
   echo "# Evidence of the latest emulator run"
