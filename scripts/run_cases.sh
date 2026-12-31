@@ -12,6 +12,7 @@ lab() { python -m spoof_lab "$@"; }
 lab devices
 
 echo "== Setup: Android ignores GPS fixes unless an app is listening, so keep Maps open"
+adb shell settings put global hide_error_dialogs 1 # slow runners trigger "isn't responding" popups
 sleep 15 # let the launcher and Play services finish starting
 for permission in ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION; do
   adb shell pm grant "$MAPS" "android.permission.$permission" || echo "could not grant $permission"

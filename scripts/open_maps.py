@@ -12,7 +12,7 @@ import time
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-DISMISS = re.compile(r"skip|no,? thanks|not now|dismiss|close", re.IGNORECASE)
+DISMISS = re.compile(r"skip|no,? thanks|not now|dismiss|close|wait", re.IGNORECASE)
 LOCATE = re.compile(r"re-?center.*|my location|.*your location", re.IGNORECASE)
 LOG = Path("evidence/ui_labels.txt")
 
@@ -51,7 +51,7 @@ def read_screen():
 
 
 def main() -> None:
-    for _ in range(8):
+    for _ in range(15):
         elements = read_screen()
         target = find(elements, DISMISS) or find(elements, LOCATE)
         if target:
